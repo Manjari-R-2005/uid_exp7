@@ -36,3 +36,124 @@
     transform: rotate(360deg);
   }
 }
+
+/* ---- WeatherApp minimal styles ---- */
+.page { 
+  min-height: 100vh; 
+  padding: 32px 20px; 
+  display: flex; 
+  align-items: flex-start; 
+  justify-content: center; 
+  background: #0f1420; /* subtle dark to make cards pop */
+}
+
+.weather-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+  color: #e8ecf1;
+}
+
+.title {
+  margin: 24px 0 12px;
+}
+
+.search {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #425066;
+  background: #0b101a;
+  color: #e8ecf1;
+  font-size: 16px;
+}
+
+.search button {
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #61dafb;
+  color: #0b101a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.error {
+  margin: 12px 0;
+  padding: 10px 12px;
+  background: #ffeded;
+  color: #c62828;
+  border-radius: 8px;
+}
+
+.location {
+  margin: 12px 0 20px;
+}
+
+.card {
+  background: #161c2a;
+  color: #e8ecf1;
+  border: 1px solid #263047;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.label {
+  opacity: 0.8;
+  font-size: 12px;
+}
+
+.value {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.desc {
+  margin-top: 8px;
+  font-style: italic;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.day {
+  background: #1b2335;
+  border: 1px solid #2c3956;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.date { font-weight: 600; margin-bottom: 6px; }
+.cond { opacity: 0.9; margin-bottom: 8px; }
+.temps { display: flex; gap: 8px; margin-bottom: 6px; }
+.precip { font-size: 12px; opacity: 0.9; }
+
+/* Responsive tweaks */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .search { flex-direction: column; }
+  .search button { width: 100%; }
+}
